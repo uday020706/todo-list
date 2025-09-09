@@ -36,7 +36,7 @@ function App() {
 
   const handleEdit = (e, id) => {
     let t = todos.filter(item => item.id === id)
-    if (t.length > 1) {
+    if (t.length > 0) {
       setTodo(t[0].todo)
     }
 
@@ -44,7 +44,7 @@ function App() {
       return item.id !== id
     })
     setTodos(newTodos)
-    saveToLs()
+    saveToLs(newTodos)
   }
 
   const handleDelete = (e, id) => {
@@ -88,7 +88,7 @@ function App() {
 
           {/* <div className='flex gap-2 justify-end '><input onChange={toggleFinished} type="checkbox" checked={showFinished} />Show Finished</div> */}
 
-          <div className='flex gap-2 justify-end items-center transition-all duration-75 cursor-pointer ' onClick={toggleFinished}>{showFinished?(<ImCheckboxChecked />):(<ImCheckboxUnchecked />)}Show Finished</div>
+          <div className='flex gap-2 justify-end items-center transition-all duration-75 cursor-pointer ' onClick={toggleFinished}>{showFinished?(<ImCheckboxChecked />):(<ImCheckboxUnchecked />)}Show All Todos</div>
 
           <div className='flex justify-center'>
           <div className="seprator h-1 bg-black w-[90%] opacity-10 my-2"></div>
